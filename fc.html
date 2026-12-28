@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nosotros</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-top: #090607;
+      --bg-bottom: #18090c;
+      --accent: #c89d66;
+      --accent-soft: rgba(200, 157, 102, 0.22);
+      --crimson: #7a1c28;
+      --ink: #f3ece2;
+      --ink-muted: #b8a898;
+      --hairline: rgba(243, 236, 226, 0.14);
+      --card-surface: rgba(18, 10, 13, 0.62);
+      --glow-color: rgba(200, 157, 102, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #090607;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.6s ease, color 0.5s ease;
+    }
+
+    .font-serif-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-serif-body {
+      font-family: 'Lora', serif;
+    }
+
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, transparent 45%, rgba(4, 2, 6, 0.72) 100%);
+    }
+
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hairline-t { border-top: 1px solid var(--hairline); }
+    .hairline-b { border-bottom: 1px solid var(--hairline); }
+    .hairline-all { border: 1px solid var(--hairline); }
+
+    .editorial-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, rgba(8, 5, 8, 0.78) 0%, transparent 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    #readingProgress {
+      height: 1px;
+      width: 0%;
+      background: linear-gradient(90deg, transparent, var(--accent), #f5d98e);
+      transition: width 0.12s linear;
+    }
+
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .btn-editorial {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1.9rem;
+      border: 1px solid var(--accent);
+      color: var(--ink);
+      background: rgba(200, 157, 102, 0.06);
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .btn-editorial:hover {
+      background: var(--accent);
+      color: #0d0709;
+      box-shadow: 0 0 32px var(--glow-color);
+    }
+
+    .wax-seal {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #a82838 0%, #6d131f 58%, #3c080f 100%);
+      box-shadow:
+        inset 0 2px 5px rgba(255, 190, 190, 0.25),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.55),
+        0 10px 26px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 210, 180, 0.18);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .wax-seal:hover {
+      transform: scale(1.06);
+      box-shadow:
+        inset 0 2px 5px rgba(255, 190, 190, 0.35),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.55),
+        0 14px 34px rgba(122, 28, 40, 0.6);
+    }
+
+    .analog-frame {
+      background: #171214;
+      border: 1px solid rgba(243, 236, 226, 0.16);
+      padding: 0.75rem 0.75rem 1.45rem 0.75rem;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+    .analog-frame:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.015) !important;
+      border-color: var(--accent);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.8), 0 0 28px var(--glow-color);
+      z-index: 10;
+    }
+    .analog-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: sepia(0.14) contrast(1.04) brightness(0.94);
+      transition: filter 0.5s ease;
+    }
+    .analog-frame:hover img {
+      filter: sepia(0.02) contrast(1.05) brightness(1.02);
+    }
+
+    .chapter-item {
+      border-bottom: 1px solid var(--hairline);
+      transition: border-color 0.35s ease;
+    }
+    .chapter-item.active {
+      border-color: var(--accent);
+    }
+    .ink-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      position: relative;
+      flex-shrink: 0;
+      transition: all 0.4s ease;
+    }
+    .chapter-item.active .ink-dot {
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+    }
+    .chapter-body {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .chapter-item.active .chapter-body {
+      max-height: 280px;
+      opacity: 1;
+    }
+
+    .promise-card {
+      background: var(--card-surface);
+      border: 1px solid var(--hairline);
+      backdrop-filter: blur(8px);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .promise-card.sealed {
+      border-color: var(--accent);
+      box-shadow: 0 0 28px var(--glow-color);
+    }
+    .seal-stamp {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.65rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.7rem;
+      transform: rotate(-4deg);
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .promise-card.sealed .seal-stamp {
+      opacity: 1;
+      transform: rotate(-4deg) scale(1);
+    }
+
+    #sec8 {
+      position: relative;
+      overflow: hidden;
+    }
+    #lanternCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .wish-lantern-float {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: riseWish 14s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+    .wish-lantern-body {
+      width: 56px;
+      height: 70px;
+      border-radius: 44% 44% 38% 38%;
+      background: radial-gradient(circle at 50% 62%, #fff8d6 0%, #f4c150 45%, #c9731e 88%, #702d08 100%);
+      box-shadow: 0 0 38px rgba(244, 193, 80, 0.9), 0 0 90px rgba(201, 115, 30, 0.45);
+      border: 1px solid rgba(255, 240, 190, 0.55);
+    }
+    @keyframes riseWish {
+      0% { transform: translate(-50%, 0) scale(1); opacity: 0; }
+      8% { opacity: 1; }
+      85% { opacity: 0.92; }
+      100% { transform: translate(calc(-50% + var(--drift, 35px)), -98vh) scale(0.45); opacity: 0; }
+    }
+
+    .miraculous-sanctuary {
+      position: relative;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(168, 22, 42, 0.28), transparent 45%),
+        radial-gradient(circle at 86% 85%, rgba(28, 92, 62, 0.22), transparent 45%),
+        linear-gradient(160deg, #12070d 0%, #190916 55%, #0d0918 100%);
+      border: 1px solid rgba(232, 198, 117, 0.36);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.82), inset 0 0 0 1px rgba(188, 34, 54, 0.24);
+      padding: 1.15rem;
+      overflow: hidden;
+    }
+    .miraculous-photo-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 1px solid rgba(232, 198, 117, 0.42);
+      background: #13070c;
+    }
+    .miraculous-photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(245, 217, 142, 0.26);
+      border-radius: 999px 999px 18px 18px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .paris-rain {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0.26;
+      background-image: repeating-linear-gradient(
+        104deg,
+        transparent 0px,
+        transparent 18px,
+        rgba(226, 238, 255, 0.32) 19px,
+        transparent 20px
+      );
+      background-size: 160px 160px;
+      animation: rainDrift 5.5s linear infinite;
+    }
+    @keyframes rainDrift {
+      from { background-position: 0 0; }
+      to { background-position: -160px 280px; }
+    }
+    .kwami-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border: 1px solid rgba(232, 198, 117, 0.3);
+      background: rgba(16, 8, 16, 0.65);
+      color: #f3e6cc;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .kwami-pill.active, .kwami-pill:hover {
+      border-color: #f2c864;
+      background: rgba(154, 24, 44, 0.35);
+      color: #fff3d1;
+    }
+    .paw-badge {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      z-index: 4;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(12, 18, 16, 0.85);
+      border: 1px solid rgba(82, 214, 148, 0.55);
+      box-shadow: 0 0 20px rgba(46, 184, 122, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(7, 4, 8, 0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+    .lightbox-backdrop.open {
+      display: flex;
+      animation: fadeInModal 0.35s ease;
+    }
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="ambientCanvas"></canvas>
+  <div class="vignette"></div>
+  <div class="film-grain"></div>
+
+  <header class="editorial-nav">
+    <div class="max-w-6xl mx-auto px-5 md:px-10 h-14 flex items-center justify-between text-[11px] tracking-[0.22em] uppercase text-[#d8cbbd]">
+      <a href="#sec1" class="font-serif-display text-sm tracking-[0.18em] text-[#f3ece2] hover:text-[var(--accent)] transition-colors">
+        Para você
+      </a>
+      <span id="atmosphereLabel" class="text-[10px] tracking-[0.2em] text-[#e8c675]">
+        El amor de mi vida
+      </span>
+    </div>
+    <div id="readingProgress"></div>
+  </header>
+
+  <main class="relative z-10">
+
+    <section id="sec1" class="min-h-screen flex flex-col items-center justify-center px-6 pt-20 pb-16 text-center">
+      <div class="max-w-3xl mx-auto reveal-section visible">
+        <p class="text-[11px] tracking-[0.34em] uppercase text-[var(--accent)] mb-6">
+          Una carta para describir todo lo que siento por ti
+        </p>
+
+        <h1 class="font-serif-display text-5xl sm:text-6xl md:text-8xl font-normal leading-[0.98] tracking-tight text-[#f6efe6] mb-6">
+          Para ti,<br />
+          <span class="italic font-normal text-[var(--accent)]">Mi Lady</span>
+        </h1>
+
+        <p class="font-serif-body italic text-base md:text-lg text-[#c7b8a8] max-w-xl mx-auto mb-12 leading-relaxed">
+          Mi Lady, princesita mía: para que sepas todo lo que siento por ti
+        </p>
+
+        <div class="flex flex-col items-center gap-4 mb-10">
+          <button id="heroSealBtn" class="wax-seal" aria-label="Abrir nota de bienvenida">
+            <span class="font-serif-display italic text-2xl text-[#f4d7a1]">S</span>
+          </button>
+          <span class="text-[10px] tracking-[0.28em] uppercase text-[#a89888]">
+            Romper el sello para una nota breve
+          </span>
+        </div>
+
+        <div id="heroNote" class="max-w-lg mx-auto overflow-hidden max-h-0 opacity-0 transition-all duration-700">
+          <div class="hairline-t hairline-b py-6 px-4 mb-8 font-serif-body italic text-[#f0e5d7] text-sm md:text-base leading-relaxed">
+          todo este tiempo he estado a la expectativa, sin saber como te ibas a tomar todo esto.
+          me tiembla un poquito la mano cuando me siento a escribirte, no porque no sepa lo que siento, sino porque no se que me diras despues.
+          me imagino mil escenarios en un segundo y ninguno me da seguridad, porque la unica respuesta que me importa esta en ti.
+          </div>
+        </div>
+
+        <a href="#sec2" class="btn-editorial">
+          Comienzan las cartitas son varias, tomate el tiempo de leer cada una 
+          <span>↓</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="sec2" class="py-24 md:py-32 px-6 md:px-10 max-w-6xl mx-auto">
+      <div class="reveal-section flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 hairline-b pb-8">
+        <div>
+          <p class="text-[11px] tracking-[0.3em] uppercase text-[var(--accent)] mb-3">Capítulo I · Memoria Visual</p>
+          <h2 class="font-serif-display text-4xl md:text-6xl font-normal text-[#f6efe6]">
+            Cada pensamiento <span class="italic">sobre ambos</span>
+          </h2>
+        </div>
+        <p class="font-serif-body text-sm text-[#b8a898] max-w-sm leading-relaxed">
+          Haz clic en cada fotografía para ampliarla y leer su historia detrás.
+        </p>
+      </div>
+
+      <div class="reveal-section grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start">
+
+        <figure class="analog-frame md:col-span-5 md:rotate-[-1.8deg]" onclick="openLightbox(0)">
+          <div class="aspect-[4/5] overflow-hidden bg-[#0e0a0c]">
+            <img src="https://picsum.photos/seed/atardecer1/800/1000" alt="Torre Eiffel, París" onerror="this.src='https://placehold.co/800x1000/1a0d12/c89d66?text=Torre+Eiffel'">
+          </div>
+          <figcaption class="mt-3 flex items-center justify-between text-[11px] text-[#b8a898] font-serif-body italic">
+          </figcaption>
+        </figure>
+
+        <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 md:pt-12">
+          <figure class="analog-frame sm:rotate-[1.5deg]" onclick="openLightbox(1)">
+            <div class="aspect-[3/4] overflow-hidden bg-[#0e0a0c]">
+              <img src="https://picsum.photos/seed/atardecer2/700/900" alt="Fotografía 2" onerror="this.src='https://placehold.co/700x900/1a0d12/c89d66?text=Foto+02'" />
+            </div>
+            <figcaption class="mt-3 flex items-center justify-between text-[11px] text-[#b8a898] font-serif-body italic">
+              <span>02 · [Título]</span>
+              <span>[Lugar]</span>
+            </figcaption>
+          </figure>
+
+          <figure class="analog-frame sm:rotate-[-1.4deg] sm:mt-10" onclick="openLightbox(2)">
+            <div class="aspect-square overflow-hidden bg-[#0e0a0c]">
+              <img src="https://picsum.photos/seed/atardecer3/800/800" alt="Fotografía 3" onerror="this.src='https://placehold.co/800x800/1a0d12/c89d66?text=Foto+03'" />
+            </div>
+            <figcaption class="mt-3 flex items-center justify-between text-[11px] text-[#b8a898] font-serif-body italic">
+              <span>03 · [Título]</span>
+              <span>[Fecha]</span>
+            </figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="sec3" class="py-24 md:py-32 px-6 md:px-10 max-w-4xl mx-auto">
+      <div class="reveal-section flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+        <div>
+          <p class="text-[11px] tracking-[0.3em] uppercase text-[var(--accent)] mb-3">Capítulo II · Índice Íntimo</p>
+          <h2 class="font-serif-display text-4xl md:text-6xl font-normal">
+            Lo que <span class="italic text-[var(--accent)]">admiro</span> de ti
+          </h2>
+        </div>
+        <span id="chapterCounter" class="text-[11px] tracking-[0.26em] uppercase text-[#c7b8a8] hairline-b pb-1">
+          Capítulo 00 / 03
+        </span>
+      </div>
+
+      <div id="chapterList" class="reveal-section hairline-t">
+        <div class="chapter-item py-6 cursor-pointer" onclick="toggleChapter(this)">
+          <div class="flex items-center gap-5">
+            <span class="ink-dot"></span>
+            <span class="font-serif-display text-xl text-[var(--accent)] w-8">I.</span>
+            <h3 class="font-serif-display text-2xl md:text-3xl font-normal flex-1">Cuando no sabía cómo te ibas a tomar nada de esto</h3>
+            <span class="text-[11px] tracking-[0.2em] uppercase text-[#9d8d7d]">Leer</span>
+          </div>
+          <div class="chapter-body pl-14 pr-4">
+            <p class="pt-4 font-serif-body italic text-[#d8cbbd] leading-relaxed text-sm md:text-base">
+              Me daba vértigo equivocarme o asustarte con lo intenso de quererte, pero nunca dejé de ser honesto; al despedirme, respetaba tu decisión por amor, no por rendirme.
+            </p>
+          </div>
+        </div>
+
+        <div class="chapter-item py-6 cursor-pointer" onclick="toggleChapter(this)">
+          <div class="flex items-center gap-5">
+            <span class="ink-dot"></span>
+            <span class="font-serif-display text-xl text-[var(--accent)] w-8">II.</span>
+            <h3 class="font-serif-display text-2xl md:text-3xl font-normal flex-1">Cuando entendí que tu corazoncito necesitaba sanar</h3>
+            <span class="text-[11px] tracking-[0.2em] uppercase text-[#9d8d7d]">Leer</span>
+          </div>
+          <div class="chapter-body pl-14 pr-4">
+            <p class="pt-4 font-serif-body italic text-[#d8cbbd] leading-relaxed text-sm md:text-base">
+              Aprendí a sostenerme por fuera aunque llorara en silencio, a no ser una carga para nadie y a cuidar tu espacio sin exigirte lo que aún no podías dar.
+            </p>
+          </div>
+        </div>
+
+        <div class="chapter-item py-6 cursor-pointer" onclick="toggleChapter(this)">
+          <div class="flex items-center gap-5">
+            <span class="ink-dot"></span>
+            <span class="font-serif-display text-xl text-[var(--accent)] w-8">III.</span>
+            <h3 class="font-serif-display text-2xl md:text-3xl font-normal flex-1">Los pequeños gestos y la certeza de que te amo</h3>
+            <span class="text-[11px] tracking-[0.2em] uppercase text-[#9d8d7d]">Leer</span>
+          </div>
+          <div class="chapter-body pl-14 pr-4">
+            <p class="pt-4 font-serif-body italic text-[#d8cbbd] leading-relaxed text-sm md:text-base">
+              Desde las flores del 21 de septiembre hasta el póster amarillo o el maíz tostado, todo nació sin esperar premio: si tú estás feliz, yo puedo dormir feliz.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec7" class="py-24 md:py-32 px-6 md:px-10 max-w-5xl mx-auto">
+      <div class="reveal-section flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 hairline-b pb-6">
+        <div>
+          <p class="text-[11px] tracking-[0.3em] uppercase text-[var(--accent)] mb-3">Capítulo V · Pactos</p>
+          <h2 class="font-serif-display text-4xl md:text-6xl font-normal">
+            Promesas en <span class="italic">papel</span>
+          </h2>
+        </div>
+        <p class="font-serif-body italic text-sm text-[#b8a898]">
+          Puedes aceptarlas o guardarlas para nosotros.
+        </p>
+      </div>
+
+      <div class="reveal-section grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="promise-card p-7 flex flex-col justify-between min-h-[240px]">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[10px] tracking-[0.25em] uppercase text-[var(--accent)]">Promesa I</span>
+              <span class="seal-stamp">Sellado</span>
+            </div>
+            <h3 class="font-serif-display text-2xl italic mb-3">No irme ni rendirme</h3>
+            <p class="font-serif-body text-sm text-[#c7b8a8] leading-relaxed">Seguir aquí con hechos, respetando tus tiempos y cuidando tu espacio.</p>
+          </div>
+          <button class="mt-6 text-left text-[11px] tracking-[0.22em] uppercase text-[var(--accent)] hover:underline" onclick="sealPromise(this)">
+            Guardar para nosotros →
+          </button>
+        </div>
+
+        <div class="promise-card p-7 flex flex-col justify-between min-h-[240px]">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[10px] tracking-[0.25em] uppercase text-[var(--accent)]">Promesa II</span>
+              <span class="seal-stamp">Sellado</span>
+            </div>
+            <h3 class="font-serif-display text-2xl italic mb-3">Caminar sin prisa</h3>
+            <p class="font-serif-body text-sm text-[#c7b8a8] leading-relaxed">Escucharnos mejor y dar cada paso cuando los dos lo queramos de verdad.</p>
+          </div>
+          <button class="mt-6 text-left text-[11px] tracking-[0.22em] uppercase text-[var(--accent)] hover:underline" onclick="sealPromise(this)">
+            Guardar para nosotros →
+          </button>
+        </div>
+
+        <div class="promise-card p-7 flex flex-col justify-between min-h-[240px]">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[10px] tracking-[0.25em] uppercase text-[var(--accent)]">Promesa III</span>
+              <span class="seal-stamp">Sellado</span>
+            </div>
+            <h3 class="font-serif-display text-2xl italic mb-3">Amar lo que eres</h3>
+            <p class="font-serif-body text-sm text-[#c7b8a8] leading-relaxed">No cambiar nada de ti y hacer de tu lado mi lugar favorito.</p>
+          </div>
+          <button class="mt-6 text-left text-[11px] tracking-[0.22em] uppercase text-[var(--accent)] hover:underline" onclick="sealPromise(this)">
+            Guardar para nosotros →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec8" class="min-h-screen flex flex-col items-center justify-center px-6 py-28 text-center">
+      <canvas id="lanternCanvas"></canvas>
+      <div id="wishLayer" class="absolute inset-0 pointer-events-none overflow-hidden z-[3]"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto reveal-section">
+        <p class="text-[11px] tracking-[0.34em] uppercase text-[#f0c766] mb-4">
+          Epílogo · Noche de Faroles
+        </p>
+
+        <h2 class="font-serif-display text-5xl md:text-7xl font-normal text-[#fbf3e2] mb-8 leading-tight">
+          Como luces en el <span class="italic text-[#f2c864]">cielo</span>
+        </h2>
+
+        <div class="hairline-all bg-[#1a0d2e]/62 backdrop-blur-md p-8 md:p-12 mb-10 text-left">
+          <p class="font-serif-body text-base md:text-lg text-[#efe5f5] leading-[1.9] whitespace-pre-line">
+Hoy, mirando hacia atrás todas estas etapas, hemos mejorado. No todo ha sido perfecto, pero nos escuchamos mejor y sabemos que lo que crece entre nosotros no necesita prisa para ser real. Por ahora estas son las etapas que nos ha tocado vivir, Mi Lady, y aunque queden páginas en blanco, siempre vas a estar cerquita en mi corazón. Gracias por existir, Daniella.
+          </p>
+          <p class="font-serif-display italic text-2xl text-[#f2c864] mt-8 text-right">
+            — Elito
+          </p>
+        </div>
+
+        <div class="max-w-lg mx-auto">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              id="wishInput"
+              type="text"
+              maxlength="60"
+              placeholder="Escribe un deseo breve para soltar al cielo..."
+              class="flex-1 bg-[#140924]/75 border border-[#f2c864]/45 px-4 py-3 text-sm text-[#fbf3e2] placeholder-[#b9a5cf] focus:outline-none focus:border-[#f2c864]"
+            />
+            <button class="btn-editorial !border-[#f2c864] !text-[#f2c864] hover:!bg-[#f2c864] hover:!text-[#170926] justify-center" onclick="releaseWishLantern()">
+              Soltar farol
+            </button>
+          </div>
+          <p id="wishFeedback" class="text-xs italic font-serif-body text-[#e9d59c] mt-3 min-h-[1.2rem]"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec9" class="py-24 md:py-32 px-6 md:px-10 max-w-5xl mx-auto">
+      <div class="reveal-section miraculous-sanctuary">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center bg-[#0d0710]/78 p-5 md:p-9 border border-[#e8c675]/20">
+
+          <div class="md:col-span-6">
+            <div class="miraculous-photo-wrap">
+              <img
+                id="usPhoto"
+                src="nosotros.jpg"
+                alt="Nosotros"
+                class="w-full h-full object-cover filter sepia-[0.08] contrast-[1.05]"
+                onerror="this.src='https://picsum.photos/seed/paris-rain-romance/900/1125'"
+              />
+              <div class="paris-rain"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#13060c]/90 via-transparent to-[#180814]/35 pointer-events-none z-[2]"></div>
+
+              <div class="absolute top-4 left-4 z-[4] flex items-center gap-2 bg-[#14070c]/80 border border-[#e8c675]/40 px-3 py-1.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" stroke="#f2c864" stroke-width="1.2" />
+                  <circle cx="12" cy="6.2" r="1.5" fill="#e0485c" />
+                  <circle cx="7.4" cy="10.2" r="1.5" fill="#e0485c" />
+                  <circle cx="16.6" cy="10.2" r="1.5" fill="#e0485c" />
+                  <circle cx="8.6" cy="16.3" r="1.5" fill="#e0485c" />
+                  <circle cx="15.4" cy="16.3" r="1.5" fill="#e0485c" />
+                </svg>
+                <span class="text-[9px] tracking-[0.28em] uppercase text-[#f4d794]">5 puntos · París</span>
+              </div>
+
+              <div class="paw-badge" title="Mi gato favorito">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#6ee7b7" aria-hidden="true">
+                  <ellipse cx="12" cy="15.5" rx="4.2" ry="3.2" />
+                  <circle cx="7.2" cy="10.5" r="1.8" />
+                  <circle cx="10.5" cy="8.2" r="1.8" />
+                  <circle cx="13.5" cy="8.2" r="1.8" />
+                  <circle cx="16.8" cy="10.5" r="1.8" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-6 flex flex-col justify-center">
+            <p class="text-[10px] tracking-[0.34em] uppercase text-[#e8c675] mb-2">
+              Amor de mi vida
+            </p>
+            <h2 class="font-serif-display text-4xl md:text-5xl font-normal text-[#fbf3e2] leading-tight mb-4">
+              Mi <span class="italic text-[#f2c864]">princesita</span> de ojitos lindos
+            </h2>
+
+            <p class="font-serif-body italic text-sm md:text-base text-[#eadceb] leading-relaxed mb-5">
+             Con calma. Con cariño. Sin prisa. Pero con todo el amor del mundo. Y con la esperanza de que algún día, tal vez, me digas que sí. O que me digas que no. Pero que me digas algo. Porque yo, mientras tanto, te sigo amando. Y te sigo esperando. Y te sigo queriendo. Y te sigo siendo fiel. A ti. A lo que siento. A lo que somos. A lo que podríamos ser. A lo que seremos, si Dios quiere. Y si no quiere, también está bien. Porque yo ya fui feliz contigo. Y eso, mi princesa, es lo único que me llevo. Lo demás, lo dejo en tus manos. En tu corazón. En tu tiempo. En tu decisión. Porque tú decides. Y yo espero. Con calma. Con cariño. Sin prisa.
+            </p>
+
+
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="continuacionFinal" class="pb-24 px-6 md:px-10 max-w-4xl mx-auto">
+      <div class="reveal-section hairline-all bg-black/35 backdrop-blur-md p-6 md:p-8">
+        <label for="secretCodeInput" class="block text-[10px] tracking-[0.3em] uppercase text-[var(--accent)] mb-3">
+          Continuación · Código secreto
+        </label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="secretCodeInput"
+            type="password"
+            placeholder="Escribe el código secreto..."
+            onkeydown="if(event.key==='Enter') unlockContinuation()"
+            class="flex-1 bg-[#120a0e]/85 border border-[var(--hairline)] px-4 py-3 text-sm font-serif-body text-[#f3ece2] placeholder-[#9d8d7d] focus:outline-none focus:border-[var(--accent)]"
+          />
+          <button type="button" class="btn-editorial justify-center" onclick="unlockContinuation()">
+            Acceder
+          </button>
+        </div>
+        <p id="secretCodeFeedback" class="text-xs italic font-serif-body text-[#c7b8a8] mt-3 min-h-[1.2rem]"></p>
+
+        <div id="continuationContent" class="hidden hairline-t mt-5 pt-5">
+          <p class="font-serif-body italic text-sm md:text-base text-[#f0e5d7] leading-relaxed whitespace-pre-line">
+Aquí va tu continuación secreta...
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="lightbox" class="lightbox-backdrop" onclick="closeLightboxOnBackdrop(event)">
+    <div class="max-w-4xl w-full bg-[#120b0e] border border-[var(--accent)]/45 p-5 md:p-8 relative">
+      <button onclick="closeLightbox()" class="absolute top-4 right-5 text-2xl text-[#d8cbbd] hover:text-[var(--accent)]" aria-label="Cerrar">×</button>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-7 aspect-[4/5] md:aspect-[4/3] bg-black overflow-hidden">
+          <img id="lbImage" src="" alt="Fotografía ampliada" class="w-full h-full object-cover" />
+        </div>
+        <div class="md:col-span-5 flex flex-col justify-between h-full">
+          <div>
+            <p id="lbMeta" class="text-[10px] tracking-[0.26em] uppercase text-[var(--accent)] mb-2"></p>
+            <h3 id="lbTitle" class="font-serif-display text-3xl italic text-[#f6efe6] mb-4"></h3>
+            <p id="lbNote" class="font-serif-body italic text-sm md:text-base text-[#d8cbbd] leading-relaxed whitespace-pre-line"></p>
+          </div>
+          <div class="flex items-center justify-between pt-8 mt-6 hairline-t">
+            <button onclick="navigateLightbox(-1)" class="text-[11px] tracking-[0.22em] uppercase text-[#c7b8a8] hover:text-[var(--accent)]">← Anterior</button>
+            <span id="lbCounter" class="text-[11px] text-[#8f7e6e]">1 / 3</span>
+            <button onclick="navigateLightbox(1)" class="text-[11px] tracking-[0.22em] uppercase text-[#c7b8a8] hover:text-[var(--accent)]">Siguiente →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const photoData = [
+      {
+        src: "torre.jpg",
+        title: "",
+        meta: "",
+        note: `No se como te vas a tomar esto cuando lo leas, pero quiero que sepas nunca dejé de ser honesto. lo mas duro de este sentimiento es saber que no controlo nada de lo que viene.
+          yo no se si me vas a dar una oportunidad hoy, no se si me vas a creer, no se si tu corazon ya esta listo para confiar otra vez.
+          y mi miedo mas profundo es perderte, es que te vayas antes de que yo termine de demostrarte cuanto te amo.
+          a veces me pesa el pecho de sentir tanto mientras no se que me diras.
+          pero no te elijo desde la necesidad ni para exigirte nada; mi mente y mi corazon tomaron una decision firme y asumo el riesgo.
+          si tu necesitas tiempo, si necesitas sanar, si necesitas ir poquito a poquito, yo lo respeto, aunque por dentro siga con ese cosquilleo de no saber que diras.
+        `
+      },
+      {
+        src: "https://picsum.photos/seed/atardecer2/700/900",
+        title: "",
+        meta: "",
+        note: `Te amo. Te amo de una manera que no sé explicar con palabras bonitas ni con frases hechas. Te amo como se ama lo que se siente seguro, como se ama lo que se siente en casa. Te amo con una calma que me sorprende y con una intensidad que me desborda al mismo tiempo. Te amo cuando estás cerca y te amo cuando estás lejos. Te amo cuando me hablas y te amo cuando te quedas callada. Te amo cuando me sonríes y te amo cuando me llevas la contraria. Te amo en todo. Te amo con todo. Te amo sin condiciones.
+        estoy esperando tu respuesta. No la espero con ansiedad, no la espero con miedo, no la espero con la impaciencia de quien quiere que las cosas pasen ya. La espero con calma, con cariño, con la paciencia de quien sabe que lo que vale la pena se toma su tiempo. La espero como se espera la lluvia en verano: sabiendo que va a llegar, sin apurarla, sin forzarla, solo estando listo para recibirla cuando caiga.
+
+Y mientras espero, sigo amándote. Eso no cambia. Eso no se detiene. Eso no depende de tu respuesta. Te amo hoy, te amo mañana, te amo en el silencio y te amo en la espera. Te amo cuando me respondes y te amo cuando no. Te amo cuando me buscas y te amo cuando te guardas. Te amo en la distancia y te amo en la cercanía. Te amo de todas las formas que sé y de algunas que todavía no sé. Te amo, y eso es lo único que tengo claro.
+        `
+      },
+      {
+        src: "https://picsum.photos/seed/atardecer6/800/1000",
+        title: "",
+        meta: "",
+        note: `Hoy estuve pensando en ti, como siempre. Y hoy, mientras pensaba en ti, me di cuenta de algo: ya lo tengo decidido. Ya lo tengo planeado. Ya lo tengo claro. El 20 de diciembre, el día de tu cumpleaños, el día en que naciste tú, ese día voy a declararme. Ese día voy a decirte todo. Ese día voy a decirte, con todas las letras, con toda la verdad, con todo el amor que tengo, que te amo.
+
+Hoy lo planeé. Hoy lo decidí. Hoy lo tuve claro. Y no te lo digo ahora. No te lo digo hoy. Pero quería que sepas que ya lo tengo planeado. Quería que sepas que ya lo tengo decidido. Quería que sepas que el 20 de diciembre, cuando llegue, voy a decirte todo. Voy a decirte que te amo. Voy a decirte que me declaro. Voy a decirte que quiero estar contigo. Voy a decirte que quiero intentarlo contigo. Voy a decirte que quiero darte todo lo que tengo y todo lo que soy. Voy a decirte que quiero cuidarte, respetarte, acompañarte, entenderte, quererte, amarte. Voy a decirte que quiero ser tu persona. Voy a decirte que quiero ser tu Elito. Voy a decirte que quiero ser tuyo. Voy a decirte que quiero que seas mía. Voy a decirte que quiero que seamos nosotros. Voy a decirte todo.
+`
+      }
+    ];
+
+    const SECRET_CODE = "20diciembre";
+
+    function unlockContinuation() {
+      const input = document.getElementById("secretCodeInput");
+      const feedback = document.getElementById("secretCodeFeedback");
+      const content = document.getElementById("continuationContent");
+      const entered = input.value.trim().toLowerCase();
+
+      if (entered === SECRET_CODE.toLowerCase()) {
+        content.classList.remove("hidden");
+        feedback.textContent = "Código aceptado.";
+      } else {
+        content.classList.add("hidden");
+        feedback.textContent = "Ese código no coincide.";
+      }
+    }
+
+    const atmosphereStops = [
+      { p: 0.0, top: [9, 6, 7],    bot: [24, 9, 12],   ac: [200, 157, 102], label: "te amo" },
+      { p: 0.45, top: [26, 9, 18], bot: [42, 13, 28],  ac: [216, 174, 122], label: "eres mi mundo" },
+      { p: 0.80, top: [23, 12, 44], bot: [44, 18, 68], ac: [234, 194, 106], label: "todo lo que quiero contigo" },
+      { p: 1.0, top: [19, 9, 42],  bot: [40, 16, 74],  ac: [242, 200, 100], label: "soy yo para ti" }
+    ];
+
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const lerpRgb = (a, b, t) => `rgb(${Math.round(lerp(a[0], b[0], t))}, ${Math.round(lerp(a[1], b[1], t))}, ${Math.round(lerp(a[2], b[2], t))})`;
+
+    let customAtmosphereLocked = false;
+
+    function handleScrollAtmosphere() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const p = maxScroll > 0 ? Math.min(Math.max(window.scrollY / maxScroll, 0), 1) : 0;
+      document.getElementById("readingProgress").style.width = `${(p * 100).toFixed(1)}%`;
+
+      if (customAtmosphereLocked) return;
+
+      let start = atmosphereStops[0];
+      let end = atmosphereStops[atmosphereStops.length - 1];
+      for (let i = 0; i < atmosphereStops.length - 1; i++) {
+        if (p >= atmosphereStops[i].p && p <= atmosphereStops[i + 1].p) {
+          start = atmosphereStops[i];
+          end = atmosphereStops[i + 1];
+          break;
+        }
+      }
+      const t = end.p > start.p ? (p - start.p) / (end.p - start.p) : 0;
+      const root = document.documentElement.style;
+      root.setProperty("--bg-top", lerpRgb(start.top, end.top, t));
+      root.setProperty("--bg-bottom", lerpRgb(start.bot, end.bot, t));
+      root.setProperty("--accent", lerpRgb(start.ac, end.ac, t));
+      document.getElementById("atmosphereLabel").textContent = t > 0.5 ? end.label : start.label;
+    }
+
+    window.addEventListener("scroll", handleScrollAtmosphere, { passive: true });
+    handleScrollAtmosphere();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll(".reveal-section").forEach((el) => observer.observe(el));
+
+    document.getElementById("heroSealBtn").addEventListener("click", () => {
+      const note = document.getElementById("heroNote");
+      const open = note.classList.contains("max-h-64");
+      note.classList.toggle("max-h-0", open);
+      note.classList.toggle("opacity-0", open);
+      note.classList.toggle("max-h-64", !open);
+      note.classList.toggle("opacity-100", !open);
+    });
+
+    let currentPhotoIdx = 0;
+
+    function openLightbox(idx) {
+      currentPhotoIdx = idx;
+      renderLightbox();
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function renderLightbox() {
+      const item = photoData[currentPhotoIdx];
+      document.getElementById("lbImage").src = item.src;
+      document.getElementById("lbMeta").textContent = item.meta;
+      document.getElementById("lbTitle").textContent = item.title;
+      document.getElementById("lbNote").textContent = item.note;
+      document.getElementById("lbCounter").textContent = `${currentPhotoIdx + 1} / ${photoData.length}`;
+    }
+
+    function navigateLightbox(dir) {
+      currentPhotoIdx = (currentPhotoIdx + dir + photoData.length) % photoData.length;
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function closeLightboxOnBackdrop(e) {
+      if (e.target.id === "lightbox") closeLightbox();
+    }
+
+    function toggleChapter(el) {
+      el.classList.toggle("active");
+      const count = document.querySelectorAll(".chapter-item.active").length;
+      document.getElementById("chapterCounter").textContent = `Capítulo 0${count} / 03`;
+    }
+
+    function sealPromise(btn) {
+      const card = btn.closest(".promise-card");
+      card.classList.toggle("sealed");
+      btn.textContent = card.classList.contains("sealed") ? "Guardado con sello ✦" : "Guardar para nosotros →";
+    }
+
+    const lCanvas = document.getElementById("lanternCanvas");
+    const lCtx = lCanvas.getContext("2d");
+    let lanterns = [];
+
+    function initLanterns() {
+      const rect = lCanvas.getBoundingClientRect();
+      lCanvas.width = rect.width;
+      lCanvas.height = rect.height;
+      lanterns = Array.from({ length: 28 }, () => ({
+        x: Math.random() * rect.width,
+        y: Math.random() * rect.height,
+        depth: 0.4 + Math.random() * 0.9,
+        speed: 0.25 + Math.random() * 0.55,
+        sway: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function animateLanterns() {
+      const w = lCanvas.width;
+      const h = lCanvas.height;
+      lCtx.clearRect(0, 0, w, h);
+
+      lanterns.forEach((l) => {
+        l.y -= l.speed * l.depth;
+        l.sway += 0.01;
+        l.x += Math.sin(l.sway) * 0.25;
+        if (l.y < -80) {
+          l.y = h + 60;
+          l.x = Math.random() * w;
+        }
+        const lw = 16 * l.depth;
+        const lh = 22 * l.depth;
+        const glow = lCtx.createRadialGradient(l.x, l.y, 1, l.x, l.y, lh * 2.1);
+        glow.addColorStop(0, "rgba(255, 224, 130, 0.72)");
+        glow.addColorStop(0.5, "rgba(218, 138, 45, 0.22)");
+        glow.addColorStop(1, "rgba(218, 138, 45, 0)");
+        lCtx.fillStyle = glow;
+        lCtx.beginPath();
+        lCtx.arc(l.x, l.y, lh * 2.1, 0, Math.PI * 2);
+        lCtx.fill();
+
+        const body = lCtx.createRadialGradient(l.x, l.y + 3, 1, l.x, l.y, lh * 0.75);
+        body.addColorStop(0, "#fff7d1");
+        body.addColorStop(0.6, "#eab443");
+        body.addColorStop(1, "#9a4a12");
+        lCtx.fillStyle = body;
+        lCtx.beginPath();
+        lCtx.roundRect(l.x - lw / 2, l.y - lh / 2, lw, lh, 6);
+        lCtx.fill();
+      });
+
+      requestAnimationFrame(animateLanterns);
+    }
+
+    function releaseWishLantern() {
+      const input = document.getElementById("wishInput");
+      const feedback = document.getElementById("wishFeedback");
+      const text = input.value.trim();
+      if (!text) {
+        feedback.textContent = "Escribe unas palabras antes de soltar tu farol.";
+        return;
+      }
+
+      const layer = document.getElementById("wishLayer");
+      const el = document.createElement("div");
+      el.className = "wish-lantern-float";
+      el.style.setProperty("--drift", `${(Math.random() - 0.5) * 140}px`);
+      el.innerHTML = `
+        <div class="wish-lantern-body"></div>
+        <span class="mt-3 px-3 py-1 bg-[#140924]/80 border border-[#f2c864]/40 text-xs font-serif-body italic text-[#fae6b4]">
+          ${text.replace(/</g, "&lt;")}
+        </span>
+      `;
+      layer.appendChild(el);
+      setTimeout(() => el.remove(), 14200);
+
+      input.value = "";
+      feedback.textContent = "Tu farol ya va camino al cielo nocturno.";
+    }
+
+    const miraculousQuotes = [
+      "«Motas fuera… y que todo lo bueno que te pase lleve mi nombre cerca.»",
+      "«Si tuviera nueve vidas, en todas te buscaría primero antes de que caiga la noche.»",
+      "«En el balcón, sin máscaras y con la ciudad dormida: así es como te elijo.»"
+    ];
+
+    function switchMiraculousQuote(index, btn) {
+      document.querySelectorAll("#sec9 .kwami-pill").forEach((el) => el.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const quoteEl = document.getElementById("miraculousQuote");
+      if (quoteEl && miraculousQuotes[index]) {
+        quoteEl.textContent = miraculousQuotes[index];
+      }
+    }
+
+    const aCanvas = document.getElementById("ambientCanvas");
+    const aCtx = aCanvas.getContext("2d");
+    let dust = [];
+    const mouse = { x: -100, y: -100 };
+
+    function initAmbient() {
+      aCanvas.width = window.innerWidth;
+      aCanvas.height = window.innerHeight;
+      dust = Array.from({ length: 48 }, () => ({
+        x: Math.random() * aCanvas.width,
+        y: Math.random() * aCanvas.height,
+        r: 0.7 + Math.random() * 1.4,
+        vy: 0.08 + Math.random() * 0.16,
+        alpha: 0.15 + Math.random() * 0.35
+      }));
+    }
+
+    function animateAmbient() {
+      aCtx.clearRect(0, 0, aCanvas.width, aCanvas.height);
+      dust.forEach((d) => {
+        d.y -= d.vy;
+        if (d.y < -10) {
+          d.y = aCanvas.height + 10;
+          d.x = Math.random() * aCanvas.width;
+        }
+        const dist = Math.hypot(d.x - mouse.x, d.y - mouse.y);
+        const boost = dist < 120 ? 0.35 : 0;
+        aCtx.fillStyle = `rgba(232, 198, 117, ${d.alpha + boost})`;
+        aCtx.beginPath();
+        aCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        aCtx.fill();
+      });
+      requestAnimationFrame(animateAmbient);
+    }
+
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    window.addEventListener("resize", () => {
+      initAmbient();
+      initLanterns();
+    });
+
+    window.onload = function () {
+      initAmbient();
+      animateAmbient();
+      initLanterns();
+      animateLanterns();
+    };
+  </script>
+</body>
+</html>
