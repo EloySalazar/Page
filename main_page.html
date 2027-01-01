@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elito y su Lady</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;background:#fff;color:#222;font-family:Lato,sans-serif;overflow-x:hidden}
+  .piano{height:64px;display:flex;background:#161616;box-sizing:content-box;border-block:16px solid #000}
+  .teclas{flex:1;display:flex;position:relative;overflow:hidden;background:#fff;touch-action:manipulation;user-select:none}
+  .teclas button{border:0;padding:0;cursor:pointer}
+  .blanca{flex:0 0 30px;background:#fff;border-right:2px solid #161616!important}
+  .blanca.on{background:#9C92DB}
+  .negra{position:absolute;top:0;width:18px;height:38px;background:#161616;z-index:1}
+  .abajo .negra{top:auto;bottom:0}
+  .negra.on{background:#4B3F91}
+  .piano>span{flex:0 0 56px;background:#161616;color:#9C92DB;display:grid;place-items:center;font-size:1.7rem}
+  main{max-width:920px;margin:auto;padding:2.5rem 1rem;text-align:center}
+  .titulo{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,7vw,3.5rem)}
+  .sub{font-family:'Playfair Display',serif;font-style:italic;font-size:1.25rem}
+  .penta{max-width:600px;margin:3rem auto;height:33px;display:flex;justify-content:space-around;align-items:center;font-size:1.8rem;background:repeating-linear-gradient(#999 0 1px,transparent 1px 8px)}
+  .oro{background:repeating-linear-gradient(#4B3F91 0 1px,transparent 1px 8px)}
+  .mov{max-width:600px;margin:3rem auto}
+  .mov h3{font-family:'Playfair Display',serif;font-weight:700;color:#4B3F91;font-size:1.5rem}
+  #mesa{width:100%;max-width:min(880px,calc(90vh*1.43));min-width:280px;margin:0 auto 1.2rem}
+  #libro{transition:transform .8s ease}
+  .page{background:#fffaf0;color:#2b2320;overflow:hidden}
+  .hoja{height:100%;padding:8% 9%;display:flex;flex-direction:column;justify-content:center;text-align:center;
+        font-size:clamp(.9rem,2vw,1.15rem);box-shadow:inset 0 0 35px rgba(120,80,30,.15)}
+  h1,h2,.mano{font-family:Caveat,cursive;font-weight:700}
+  h1{font-size:2.8em} h2{font-size:2em;color:#a8323e}
+  .mano{font-size:1.5em;font-weight:500}
+  .tapa{background:#7d1f2d;color:#f6d58e}
+  .tapa .hoja{box-shadow:inset 0 0 0 10px #7d1f2d,inset 0 0 0 12px #d9ac56,inset 0 0 60px rgba(0,0,0,.45)}
+  .emoji{font-size:3.5em;line-height:1.2}
+  table{font-size:.95em;--bs-table-bg:transparent}
+  #respuesta{min-height:3em}
+  #intro{position:fixed;inset:0;z-index:9999;background:#000;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.3em;padding:6vw;text-align:center;overflow:hidden;
+         font-family:'Playfair Display',serif;font-size:clamp(2.2rem,7vw,5rem);line-height:1.2;animation:irse 1.8s ease 7s forwards}
+  #intro span{opacity:0;animation:entrar 1.4s cubic-bezier(.2,.8,.2,1) .3s forwards}
+  #intro span+span{--desde:100vw;animation-delay:1s}
+  @keyframes entrar{from{opacity:0;transform:translateX(var(--desde,-100vw))}to{opacity:1;transform:none}}
+  @keyframes irse{to{opacity:0;visibility:hidden}}
+  @media (prefers-reduced-motion:reduce){@keyframes entrar{from{opacity:0}to{opacity:1}}}
+  /* portada y contraportada violeta con dorado */
+  .page.tapa{background:#4B3F91;color:#f6d58e}
+  .tapa .hoja{box-shadow:inset 0 0 0 10px #4B3F91,inset 0 0 0 12px #d9ac56,inset 0 0 60px rgba(0,0,0,.35)}
+  #lluvia{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  #lluvia span{position:absolute;top:-4rem;color:#5A4FB0;opacity:.65;animation:caer linear infinite}
+  main,.piano{position:relative;z-index:1}
+  .historia{max-width:600px;margin:1.5rem auto 0;font-size:1.15rem;line-height:1.8}
+  @keyframes caer{to{transform:translateY(calc(100vh + 6rem)) rotate(40deg)}}
+  .cuadro{max-width:640px;margin:2rem auto;padding:1.8rem 1.6rem;background:rgba(255,255,255,.93);border:5px solid #000;outline:1px solid #4B3F91;outline-offset:6px;line-height:1.85}
+  .cuadro h3{font-family:'Playfair Display',serif;font-weight:700;color:#4B3F91;font-size:1.5rem}
+  .cuadro p:last-child{margin-bottom:0}
+  /* mejoras de estilo de la página */
+  .titulo{letter-spacing:.01em}
+  .titulo::after{content:"";display:block;width:90px;height:3px;background:#4B3F91;margin:.6rem auto 1rem}
+  .cuadro{border-radius:14px;box-shadow:0 14px 35px rgba(35,25,85,.16);margin:2.8rem auto;padding:2.2rem clamp(1.2rem,5vw,2.8rem)}
+  .cuadro h3{font-style:italic;font-size:1.7rem;margin-bottom:1.2rem}
+  .cuadro h3::after{content:"♪";display:block;font-size:1.1rem;font-style:normal;margin-top:.4rem;opacity:.7}
+  .cuadro:not(.mov) p:not(.historia){text-align:left;font-size:1.08rem;hyphens:auto}
+  .js .cuadro{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+  .js .cuadro.visto{opacity:1;transform:none}
+  /* detalles: luna, estrellas y barra de lectura */
+  .cielo{color:#4B3F91;text-align:center;letter-spacing:1rem;font-size:1.3rem;margin:1.5rem 0}
+  .cielo span{display:inline-block;animation:brillar 2.6s ease-in-out infinite}
+  .cielo span:nth-child(odd){animation-delay:1.2s}
+  @keyframes brillar{50%{opacity:.25;transform:scale(.8)}}
+  #barra{position:fixed;top:0;left:0;height:5px;width:0;background:#4B3F91;z-index:50}
+  .hoja.relato{font-size:clamp(.82rem,1.6vw,1.08rem);line-height:1.6}
+  #sigue{background:#4B3F91;border-color:#4B3F91;color:#fff}
+</style>
+</head>
+<body>
+<div id="intro">
+  <span>Todo empezó con un examen de lógica</span>
+  <span>y un símbolo de pizza</span>
+</div>
+
+<div class="piano"><div class="teclas"></div></div>
+<main>
+<h1 class="titulo">Elito y su Lady</h1>
+<p class="sub">Para ti, el amor de mi vida que llegó cuando menos me lo esperé</p>
+<div class="cuadro"><p class="historia m-0">Nos empezamos a conocer mejor por un examen de lógica, una pizza que dibujamos en la hoja y una pequeña interacción. En ese momento no lo sabía: llegó sin avisar, en el momento que jamás esperé, pero así fue como llegó el amor de mi vida.<br><br><span style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.4rem;color:#4B3F91">Tú, Daniella Milagros de Nazaret Martinez Gomez</span></p></div>
+<div class="penta" aria-hidden="true"><span>♪</span><span>♩</span><span>♬</span><span>♪</span></div>
+
+<!-- Para un texto nuevo, copia un bloque "cuadro" y cambia las palabras -->
+<section class="cuadro">
+  <h3>Una cartita para ti</h3>
+  <p>Te comencé a escribir esta cartita para ti, no solo como un regalo, sino para que quede un registro guardado de cada sentimiento que tengo escondido, por si algún día decides aceptarla y leer lo que de verdad hay aquí. No sé si la vas a aceptar, cada palabra que dejo en estas líneas es algo que me nace directo del pecho.</p>
+</section>
+<section class="cuadro">
+  <h3>58 días</h3>
+  <p>Han pasado 58 días desde que fui yo quien se alejó, y cada uno de ellos me ha dolido con la fuerza de 100 tormentas. Pero no son tormentas que vengan de afuera. Son tormentas que yo mismo sembré, que yo mismo dejé crecer y que ahora me pegan sin piedad.</p>
+  <p>Me doy cuenta de que cometí el error más grande de mi vida. La luna sigue igual, las estrellas siguen brillando, pero yo no. Yo ya no soy el mismo, My Lady.</p>
+</section>
+<section class="cuadro">
+  <h3>Las conté todas</h3>
+  <p>Las conté todas, cada noche de esos 58 días; las 58 mañanas donde lo primero que pensaba era “¿qué estarás haciendo?”; las 58 veces que estuve a punto de ir a buscarte y no lo hice por orgullo, por miedo, por estupidez.</p>
+  <p>Y ahora mira dónde estoy, solo, hablando con el viento y escribiendo esto sin saber si algún día lo leerás todo.</p>
+</section>
+<section class="cuadro">
+  <h3>Si pudiera volver atrás</h3>
+  <p>Si pudiera volver atrás, si pudiera deshacer el tiempo, te juro que no me iría. 58 días sin ti me han enseñado que ninguna tormenta es tan fuerte como el arrepentimiento de haber dejado a la persona que amas.</p>
+  <p>Quisiera escucharte, aunque sea solo para decirme que me odias. Porque hasta tu odio sería mejor que este silencio.</p>
+</section>
+<section class="cuadro">
+  <h3>La tormenta</h3>
+  <p>De esa tormenta, cada trueno era tu voz recordándome lo que perdí; cada relámpago era tu mirada, esa mirada que ya no sé si volveré a ver, porque yo mismo la apagué.</p>
+  <p>Y no hay tormenta en el mundo que pueda compararse con el dolor de saber que fue mi culpa.</p>
+</section>
+<section class="cuadro">
+  <h3>Te busqué, Ladybug</h3>
+  <p>Nos comunicamos por la bio de WhatsApp y, al menos, así sé algo de ti y me tranquiliza saber que estás bien. Hoy pasé todo el día sin perder la esperanza de, aunque sea, poder mirarte; salí todo el día con mi hermano y mis ojos te buscaron por todos lados, como si este pequeñito tuviera un radar exclusivo para ti.</p>
+  <p>No sabía a qué hora ibas a llegar, solo sabía que ibas para Alta Vista, y alargué todo el día para poderte ver, desde temprano hasta la tarde. Te busqué, Ladybug, te busqué por todas partes; hasta pregunté por Instepetroleo a qué hora entregaban los certificados y que los pueden pasar buscando a cualquier hora, solo por tener un pretexto más cerca de tu ruta.</p>
+  <p>Me puse triste al final del día porque no te pude ver, no pude ver a mi angelito; la verdad es que sí estoy muy triste, me dolió más de lo que finjo. Una mirada me hubiera bastado para que ese día hubiera valido completamente la pena. Hice muchas cosas y también me ocupé de mi hermano, pero aun así quería verte un segundo, aun así te quiero ver mucho. Eres un regalo del cielito, y aunque hoy no te pude ver, mañana es otro día y voy a seguir intentando verte.</p>
+</section>
+<section class="cuadro">
+  <h3>Mi promesa</h3>
+  <p>En todo este tiempo no he podido dejar de pensar en ti; mi corazón nunca se alejó del tuyo, por más que intenté hacerme el fuerte. Me haces preguntas como “cómo sé que no me harás lo mismo”, “necesitas sanar” o “cómo puedo volver a confiar”, y no te voy a mentir ni a discutirte nada.</p>
+  <p>En este tiempo que me permites volver a hablar contigo te voy a enseñar todo lo que hay en mi corazón, sin presiones y sin jueguitos. Voy a respetar tus tiempos, te lo prometo y es una promesa que escribo aquí mismo, pero también te digo algo: voy a recuperarte y voy a conquistar a la mujer que amo, así me quede sin manos para escribir todo lo que siento.</p>
+  <p>Soportaré lo que sea para volverte a ver feliz aunque sea unos segundos. Si a veces no respondes mis mensajes, lo voy a respetar; aquí estaré cuando quieras hablar, porque te amo de una forma que no cabe en ningún lado, Ladybug, con todo mi cuerpo y mi alma.</p>
+</section>
+<section class="cuadro">
+  <h3>Aquel día contigo</h3>
+  <p>Voy a mejorar mientras te demuestro que te amo, porque siempre me invade ese deseo cálido de no separarme de ti. La pasé muy bien contigo, para cuando leas esto seguramente ni sabrás a qué día me refiero, pero pasé todo el día contigo y me puse algo celoso, de esos celos que me queman por dentro cuando siento que algo puede quitarte de mi vista.</p>
+  <p>Fue un día tan especial, la pasé demasiado bien contigo, no te imaginas cuánto disfruté estar a tu ladito. Todo se siente tan distinto cuando estás cerca, no sé cómo te sientes tú al respecto, pero con todo mi corazón deseo que te sientas bien y que también la hayas pasado bien como yo.</p>
+  <p>Me dijiste que no querías ningún regalo ni que te regalara flores; tengo mucho miedo, sí, pero tengo más seguridad que miedo. Sé todo lo que te amo y, por más miedo que tenga a equivocarme, mi necesidad de demostrarte cuánto te amo es más grande que mi miedo a equivocarme.</p>
+  <p>Fui a buscar tus regalos y a preparar tus sorpresas, mi princesa, y te escribí mis sentimientos en una cartita para ese mismo día, de mí para ti. Ojalá te guste y ojalá salga bien; pensé muy bien en cada detalle que elegí. Cuando regresé y vi que te gustaron los regalitos, te vi feliz y mi corazón se alivió de golpe. Si tú eres feliz, yo soy feliz; amo todo de ti, me vuelve loco que seas tú, y amo demostrarte todos los días cuánto te amo.</p>
+</section>
+<section class="cuadro">
+  <h3>A tu lado</h3>
+  <p>Me encanta ayudarte y pasar tiempo contigo; hoy que te ayudé con circuitos no tienes idea de lo bien que la pasé a tu lado. Se siente increíble cada segundo que estoy contigo, acompañarte a todos lados se siente increíble y me encanta poder expresarte todo lo que siento sin filtros. Me gusta pasar todo el rato contigo, la pasé muy bien, te amo demasiado y cada segundo a tu lado se queda grabado como si fuera lo único que importa.</p>
+  <p>Estos días los he pasado tan bien contigo, incluso ahora que tienes la regla y te sientes malita. Te amo, Ladybug, y ni aunque juntaras cada segundo desde que existe el universo y le pusieras un “te amo” mío bastarían para decírtelos todos.</p>
+  <p>La paso muy bien contigo hasta cuando te sientes así, y me provoca llevarte cargando a todos lados para que no tengas que dar ni un pasito más. Parece que tu tía no entiende lo malita que te sientes cuando estás así, y a mí me da rabia no poder quitarte ese dolor de un zarpazo; descansar contigo, quietos y a tu ladito, sería lo mejor del mundo.</p>
+</section>
+<section class="cuadro">
+  <h3>Te quiero muchote</h3>
+  <p>Te quiero muchote, y me gusta estar pendiente de ti cuando sales del gym; nos vemos después de que tu hermana se va, y aunque sea solo un momento, me aseguro de que estés bien antes de soltarte. Pasaste circuitos y nunca dudé de que ibas a poder, pequeñito siempre juega a tu favor.</p>
+  <p>Te amo, mi Lady, y a veces salgo al frente de casa a mirar la luna pensando en cómo la pasaste conmigo, pidiendo que algún día nos toque verla juntos; si la luna se pone celosa porque ya no me importa nada más que cuidarte a ti, que espere turno, porque nadie va a proteger a la cosita más hermosa del mundo como yo.</p>
+</section>
+<section class="cuadro">
+  <h3>Nuestra cita</h3>
+  <p>Tuvimos nuestra cita y la pasé muy bien contigo; di lo que quieras de mí, pero quería ir a buscarte para que no volvieras sola y armarte esa sorpresita a mi manera. No te lo dije ayer porque preferí actuar antes que prometer, y cuando te fuiste, para acortar camino y no dejarte colgada, agarré un pistero en la piña.</p>
+  <p>En la película no pude evitar que me pegara, y me importa un carajo que parezca debilidad cuando se trata de ti, porque tocó justo lo que me quita el sueño: el miedo a perderte, a que te canses de mí o a que, si me arreglo y cambio por dentro, dejes de quererme.</p>
+  <p>Después de lo que hablamos ayer acepté que aún tengo que pulir varias cosas, pero estar en calmita contigo en el pistero me dejó claro que cubro tu espalda cueste lo que cueste, con un cariño que no tiene freno.</p>
+</section>
+<section class="cuadro">
+  <h3>Más allá de todo</h3>
+  <p>El amor que siento por ti va más allá de todo, siento todo tan fuerte en estos momentos, hasta por una película se me quebró la voz, y no me escondí: me paré frente a ti y te dije de frente lo que quería contigo, como si mi corazón hubiera encontrado por fin su hogar. Sé que tienes dudas y aquí me planto para aclarar cada una con paciencia, sin importar cuánto me tome; este pequeñito no te va a soltar la mano mientras te demuestro todos los días de mi vida que te amo, porque tu calma vale más que cualquier orgullo. Aprovecho cada hueco que tengo para saludarte, y si algún día lees esto, cada segundo que te miro vale totalmente la pena, como si el mundo entero se pusiera en pausa solo para dejarte pasar. Ojalá que, con el favor de Dios, el Elito del futuro tenga la dicha de verte casi todos los días y cubra tu espalda sin que nadie se acerque de más.</p>
+</section>
+<section class="cuadro">
+  <h3>La mejor tarde</h3>
+  <p>Podría decir que pasé la mejor tarde/noche del año hasta ahora contigo en el polideportivo; fue tan buena que se fue en un pestañeo, como si el tiempo también quisiera quedarse a mirarte y aprender de tu luz. El verdadero significado de un momento especial lleva tu nombre y lo bien que la pasamos juntos; tus ojitos me dijeron que disfrutaste, aunque hoy no me respondas los mensajes y me deje un poco descolocado. Me confunde un poco el silencio, pero no me echo atrás: te extraño mucho, te llevo tatuada en la memoria y sigo firme aquí.</p>
+</section>
+<section class="cuadro">
+  <h3>Tu delivery</h3>
+  <p>Soy el delivery más feliz del mundo, con la única cliente que quiero tener para el resto de mi vida. Te ves bien lindota en cada aspecto, y cada vez que te miro se siente tan especial que ni en esta cartita cabe, porque eres el detalle más bonito que me ha regalado la vida. Soy tan celoso que me arde por dentro, sí, y sé que tengo que trabajar en eso para no asfixiarte, pero la sola idea de que otro tenga el honor de mirarte me pone celosote.</p>
+</section>
+<section class="cuadro">
+  <h3>Tan hermosa</h3>
+  <p>Ladybug, eres tan hermosa que tus ojitos guardan ese brillo cómplice que desarma cualquier guardia como un faro encestando de tres en el último segundo; tu carita tiene esa mezcla imposible de dulzura y carácter donde este pequeñito quisiera quedarse a vivir sin pedir permiso; tus labios son la tentación más peligrosa y bonita que me hace perder la cabeza cada vez que sonríes; lo suave de tu piel baja el volumen del mundo para que solo importe tenerte cerca; tu aroma se me queda pegado como un rastro que me obliga a volver a buscarte. Cada que te miro siento que el tiempo se acomoda a tu favor y, cuando pienso en la profundidad de tus gestos, cómo frunces el ceño, bajas la mirada o me das paz sin decir una palabra, entiendo que no me rindo contigo porque me tienes completamente desarmado.</p>
+</section>
+<section class="cuadro">
+  <h3>Cada canasta</h3>
+  <p>Me encanta trabajarle a mi princesa para cobrarle con esas cuotas, aunque el único pago que de verdad me interesa es tu sonrisa; me encantas, mi vida, tanto que no podrías ni medirlo, como si el cielo entero se quedara corto para calcular lo que siento. Me encanta ayudarte a resolver las cositas, y esos momentos cuando te veo aliviada valen totalmente la pena, como con lo de los mini churros; siempre será un placer ayudarte, mi princesa, y ponerme en modo guardián si hace falta para que nada te estrese. A veces estoy en la cancha y hago un tiro hacia el aro y me digo a mí mismo: «¿me querrá?». Dentro de mi mente digo: «si encesto, sí me quiere»; hago el tiro y la encesto, y aunque este pequeñito tenga que jugarse el partido en tu contra o a tu favor, he hecho eso siempre estos días que he venido a jugar, porque cada canasta tuya me suena a destino.</p>
+</section>
+<section class="cuadro">
+  <h3>Mi declaración</h3>
+  <p>He venido pensando en cuándo me voy a declarar y te voy a confesar mis sentimientos; me dijiste que lo hiciera después de la segunda cita y antes de tu cumpleaños, y estoy muy nervioso porque no sé cuál será tu respuesta. No me dejas saber ni una idea de qué me dirás, pero me pides paciencia, y te juro que me cuesta tragarme la ansiedad, pero por ti aguanto lo que sea. A veces no sé por qué me dices ciertas cosas y siento que me confundo, como si jugáramos al escondite en la noche; Ladybug, me dijiste que había algo que tenía que adivinar y me diste muchas pistas sobre eso, asegurando que mi declaración tenía que ser después de tu cumpleaños y cuando estuviéramos bien arregladitos. Entonces el día que me puedo declarar es el 20 de diciembre; está lejitos, sí, pero si el premio eres tú, no me importa esperar hasta que el calendario se rinda.</p>
+</section>
+
+
+
+
+
+<div id="mesa">
+  <div id="libro">
+
+    <!-- Portada -->
+    <div class="page tapa" data-density="hard"><div class="hoja">
+      
+      <h1>Elito y su Lady</h1>
+      <p>Un libro escrito solo para ti</p>
+      <p class="mano">Ábreme</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Elito y su Lady</h2>
+      <p>Elito no sabía en qué momento exacto había empezado todo. Solo sabía que, de pronto, había una muchacha que ocupaba sus pensamientos desde la mañana hasta la noche.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>La llamaba Ladybug cuando quería verla sonreír, mi Lady cuando hablaba en serio y mi princesita cuando el corazón no le cabía en el pecho.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>La primera mirada</h2>
+      <p>Hay miradas que pasan y se olvidan. La de ella se quedó. Elito intentó seguir con lo suyo, pero volvió a buscar sus ojos sin darse cuenta.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Trató de disimular y no le salió. Desde ese instante, cualquier excusa le parecía buena para conversar un rato más.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Las primeras palabras</h2>
+      <p>Al principio hablaban de cosas sencillas: las clases, las tareas, lo cansado del día. Elito cuidaba cada frase como si fuera un examen sorpresa.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Poco a poco dejó de pensar tanto. Con ella podía ser él, y eso lo asustaba casi tanto como le gustaba.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>El pequeñito</h2>
+      <p>Entre bromas nació el pequeñito, esa parte de Elito que se emocionaba con un saludo y se enredaba con una sonrisa.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>El pequeñito quería correr a contarle todo. Elito le pedía calma, aunque casi nunca le hacía caso.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Circuitos</h2>
+      <p>Con los días vinieron los circuitos. Elito se sentaba a su lado y explicaba con calma, aunque por dentro se le enredaban todos los cables cuando ella lo miraba.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Cuando por fin pasó la materia, él no se sorprendió. Siempre había sabido que ella podía. Solo quería estar cerca para verla lograrlo.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>El delivery</h2>
+      <p>Después llegaron los mini churros, los encargos y las cuotas. Elito se nombró a sí mismo el delivery más feliz del mundo.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Decía que venía a cobrar, pero mentía un poquito. El único pago que le interesaba era la sonrisa de su única clienta.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Mini churros</h2>
+      <p>Un antojo puede convertirse en misión. Aquella vez fueron unos mini churros, y Elito se tomó el encargo con absoluta seriedad.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Ver su cara de alivio y alegría fue suficiente. Le gustaba descubrir que los detalles pequeños también dejan recuerdos grandes.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>A la salida del gym</h2>
+      <p>Algunos días la encontraba al salir del gym. Ella llegaba cansada y él fingía que no llevaba rato pensando qué decirle.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>A veces eran apenas unos minutos. Para Elito bastaban: preguntar cómo estaba, escucharla y despedirse sabiendo que se encontraba bien.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Un día ocupado</h2>
+      <p>Había días llenos de pendientes, cansancio y poco tiempo. Aun así, Elito encontraba un hueco para saludarla.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>No quería que ella dejara sus cosas por él. Solo quería que supiera que alguien celebraba sus logros y preguntaba por su día.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Cuando no se sentía bien</h2>
+      <p>Una tarde su Lady no tenía ánimo ni fuerzas. Elito no podía quitarle el malestar de un zarpazo, aunque hubiera querido.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Así que le preguntó qué necesitaba. A veces ayudar era traer algo, otras era quedarse callado a su lado o dejarla descansar.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>El polideportivo</h2>
+      <p>Hubo una tarde en el polideportivo que Elito guardó como un tesoro. Las horas pasaron tan rápido que la noche pareció llegar corriendo.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>No ocurrió nada extraordinario, y justamente por eso fue especial. Estaban juntos, tranquilos, y él no quería estar en ningún otro lugar.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Sus ojitos</h2>
+      <p>Lo que más lo desarmaba eran sus ojitos. Tenían un brillo que le hacía olvidar cualquier frase que hubiera ensayado.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>También le gustaba cómo fruncía el ceño al pensar y cómo, sin decir una palabra, podía darle paz. Elito aprendía a mirarla sin apuro.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Su carácter</h2>
+      <p>Ladybug tenía dulzura y también carácter. Sabía decir que no, hacer preguntas difíciles y pedir tiempo.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Elito entendió que no debía vencer esa firmeza. Era parte de la mujer que amaba, y merecía ser escuchada.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>El primer enredo</h2>
+      <p>No todo era sencillo. A veces una frase se entendía mal y el silencio hacía que un detalle pequeño pareciera enorme.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Elito aún no sabía preguntar sin miedo. Suponía, se cerraba y dejaba que su cabeza inventara el resto.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>El orgullo</h2>
+      <p>El orgullo le hablaba bajito: no escribas, no busques una conversación, haz como si no te importara.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Elito le creyó más veces de las que debía. No vio que cada silencio suyo levantaba una pared entre los dos.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>La tormenta</h2>
+      <p>Pero Elito también se equivocó. Por orgullo y por miedo, fue él quien se alejó. Creyó que hacerse el fuerte dolería menos.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Pasaron 58 días. Cada mañana se preguntaba qué estaría haciendo ella, y entendió que había sembrado su propia tormenta.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Cincuenta y ocho noches</h2>
+      <p>Algunas noches escribía mensajes que no enviaba. Otras repasaba recuerdos, buscando el momento exacto en que pudo actuar distinto.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>No podía cambiar lo hecho. Lo único a su alcance era reconocerlo sin excusas y empezar a cambiar de verdad.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>La disculpa</h2>
+      <p>Cuando pensó en pedir perdón, quiso explicar sus razones. Después comprendió que primero debía hablar del dolor que había causado.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Me alejé y te lastimé. Esa era la verdad. No necesitaba adornos, ni exigir que ella respondiera con un abrazo.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Volver a hablar</h2>
+      <p>Cuando ella le permitió volver a hablarle, Elito sintió alivio y susto al mismo tiempo. Su Lady tenía preguntas: ¿cómo saber que no volvería a pasar?</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Él no discutió. Comprendió que una promesa no basta, y que la confianza solo regresa con hechos repetidos y mucha paciencia.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Sus preguntas</h2>
+      <p>¿Cómo sé que no me harás lo mismo? La pregunta lo dejó sin defensa. Habría sido fácil prometer el cielo entero.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Elito prefirió algo más pequeño y más difícil: demostrarlo con el tiempo y aceptar que ella todavía podía dudar.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Aprender a esperar</h2>
+      <p>Hubo mensajes sin respuesta. La primera reacción de Elito fue imaginar lo peor y querer salir a buscarla.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Esta vez dejó el teléfono sobre la mesa. Cuidó de su hermano, hizo sus cosas y entendió que el silencio de ella también merecía respeto.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Los celos</h2>
+      <p>A veces los celos le ardían por dentro. Imaginaba historias y quería tener respuestas para todas.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Aprendió que amar no le daba derecho a controlar. Su Lady tenía su vida, sus amistades y sus decisiones, y él debía trabajar en sus inseguridades.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>La sorpresa</h2>
+      <p>Ella había dicho que no quería regalos ni flores. Elito le dio muchas vueltas, con miedo de equivocarse, antes de preparar unos detalles sencillos.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Cuando vio que le gustaron, respiró aliviado. Aprendió que también debía preguntarle qué la hacía sentir cómoda, porque un regalo nunca debe pesar.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>La cita</h2>
+      <p>Antes de la cita se arregló con cuidado y repasó mil veces el plan. Temía decir algo torpe o que ella no la pasara bien.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Pero entre risas el miedo se fue haciendo pequeño. Él descubrió que no necesitaba impresionar: necesitaba estar presente.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>La película</h2>
+      <p>Una escena le quebró la voz. No se escondió. Le contó lo que le quitaba el sueño: perder a la persona que amaba.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>También le dijo lo que quería trabajar en él, sus celos y su orgullo, porque no deseaba que su cariño le pesara a nadie.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Conversar de verdad</h2>
+      <p>Aquel día no hubo discursos perfectos. Elito habló de sus miedos y después hizo algo nuevo: se quedó escuchando.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>No interrumpió para defenderse. Entendió que una buena conversación no siempre termina con una respuesta, pero sí con más verdad.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Lo que puede cambiar</h2>
+      <p>Hizo una lista: responder sin orgullo, decir cuando algo le doliera, respetar un no y pedir ayuda si no podía solo.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Cambiar no sería cosa de una noche. Tendría que elegirlo también cuando nadie lo mirara y cuando no hubiera premio.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>El miedo</h2>
+      <p>Por las noches, el miedo se sentaba a su lado. ¿Y si ella decía que no? ¿Y si se cansaba de él? ¿Y si cambiar no era suficiente?</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Elito quería correr a pedirle una respuesta. Pero amar también era esperar sin empujar, aunque las manos le temblaran.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Su tranquilidad</h2>
+      <p>Elito descubrió que quería verla feliz, pero también tranquila. Que ella no sintiera que debía cuidar cada palabra a su lado.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Si para eso necesitaba ir despacio, irían despacio. Su ritmo importaba tanto como las ganas que él tenía de abrazarla.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>La canasta</h2>
+      <p>En la cancha miraba el aro y se preguntaba: «¿me querrá?». Si encestaba, sonreía. Si fallaba, decía que aquel tiro no contaba.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Hasta que entendió que el balón no sabía nada. La respuesta vivía en el corazón de ella, y solo ella podía decidir.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Un balón al aire</h2>
+      <p>El balón subió y el tiempo pareció detenerse. Entró limpio. Elito sonrió como si el universo le hubiera contestado.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Luego se rio de sí mismo. Podía encestar cien veces, y aun así tendría que escuchar a Ladybug para saber la verdad.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>La luna</h2>
+      <p>A veces salía al frente de su casa a mirar la luna. Pedía, bajito, que algún día pudieran verla juntos.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>La luna no contestaba. Pero Elito volvía a entrar con una certeza: podía elegir ser mejor hoy, sin saber qué pasaría mañana.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>La misma luna</h2>
+      <p>Pensó que quizá ella también estaba mirando el cielo. O quizá dormía sin imaginar cuánto la recordaba.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Las dos cosas estaban bien. Él podía quererla en silencio esa noche sin pedirle nada a cambio.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>La cartita</h2>
+      <p>Una noche tomó papel y quiso escribir lo que no le salía en voz alta. Empezó, tachó y volvió a empezar muchas veces.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>No buscaba palabras perfectas. Quería palabras verdaderas, de esas que se pueden sostener al día siguiente con la forma de actuar.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>El pequeñito valiente</h2>
+      <p>Ser valiente no era dejar de tener miedo. Era respetar un silencio, llegar cuando ella quisiera verlo y escuchar sin defenderse.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Era cumplir lo pequeño: responder con calma, decir la verdad y cuidar sus tiempos como algo muy valioso.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>La fecha</h2>
+      <p>Había una fecha guardada en su cabeza: 20 de diciembre. Faltaba mucho, y cada hoja del calendario parecía pesar el doble.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Ensayó mil discursos. Uno era demasiado largo, otro demasiado serio. En todos se le atoraba la voz al llegar a la pregunta.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>El cumpleaños</h2>
+      <p>Imaginó su cumpleaños: ella contenta, rodeada de cariño, celebrando a su manera y sin preocupaciones.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>El mejor detalle no sería el más caro ni el más grande, sino uno que mostrara que la había escuchado.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Lo que quería decir</h2>
+      <p>«Ladybug, no te pido que olvides. Te pido que mires quién soy cada día y decidas a tu ritmo.»</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>«Te amo. Quiero cuidarte sin encerrarte, acompañarte sin presionarte y verte feliz, porque tu calma también me importa.»</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>Si ella dice que no</h2>
+      <p>Era la posibilidad que más le asustaba. Se le apretaba el pecho solo de pensarlo, pero decidió mirarla de frente.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Si ella decía que no, dolería. Él respetaría su respuesta, buscaría apoyo en los suyos y le desearía una vida bonita.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <h2>La página en blanco</h2>
+      <p>Elito no sabe todavía qué responderá su princesita. Por primera vez, no intenta adivinarlo.</p>
+    </div></div>
+
+    <div class="page"><div class="hoja relato">
+      <p>Tiene miedo, sí. Pero deja abierta la última página, porque el final de esta historia no puede escribirlo él solo.</p>
+    </div></div>
+
+    <!-- Contraportada -->
+    <div class="page tapa" data-density="hard"><div class="hoja">
+      <h1>Continuará…</h1>
+      <div class="emoji">❤️</div>
+    </div></div>
+
+  </div>
+</div>
+
+<div class="d-flex gap-3 justify-content-center">
+  <button id="atras" class="btn btn-outline-dark rounded-pill px-4">Anterior</button>
+  <button id="sigue" class="btn btn-warning rounded-pill px-4">Siguiente</button>
+</div>
+
+<div class="penta oro" aria-hidden="true"><span>♪</span><span>♩</span><span>♬</span><span>♪</span></div>
+<p class="sub">«Contigo, todo tiene sentido my lady»</p>
+</main>
+<div class="piano abajo"><div class="teclas"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+const libro = document.getElementById('libro');
+const pf = new St.PageFlip(libro, {
+  width: 400, height: 560, size: 'stretch',
+  minWidth: 280, maxWidth: 460, minHeight: 392, maxHeight: 644,
+  showCover: true, flippingTime: 1000, maxShadowOpacity: 0.5,
+  mobileScrollSupport: false
+});
+pf.loadFromHTML(document.querySelectorAll('.page'));
+
+// Centra el libro cuando está cerrado (en pantallas anchas)
+function centrar(){
+  const i = pf.getCurrentPageIndex(), ultima = pf.getPageCount() - 1;
+  let x = 0;
+  if (pf.getOrientation() === 'landscape') x = i === 0 ? -25 : i >= ultima ? 25 : 0;
+  libro.style.transform = `translateX(${x}%)`;
+}
+pf.on('flip', centrar);
+pf.on('changeOrientation', centrar);
+window.addEventListener('resize', centrar);
+centrar();
+
+document.getElementById('sigue').onclick = () => pf.flipNext();
+document.getElementById('atras').onclick = () => pf.flipPrev();
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') pf.flipNext();
+  if (e.key === 'ArrowLeft') pf.flipPrev();
+});
+
+// Los botones de la pregunta no deben pasar la hoja
+document.querySelectorAll('[data-r]').forEach(b => {
+  ['mousedown','touchstart'].forEach(ev => b.addEventListener(ev, e => e.stopPropagation()));
+  b.addEventListener('click', () => document.getElementById('respuesta').textContent = b.dataset.r);
+});
+</script>
+<script>
+// Piano: sonido generado con Web Audio, sin archivos
+let audio;
+function tocar(semitono, tecla){
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  audio.resume();
+  const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+  o.type = 'triangle';
+  o.frequency.value = 261.63 * 2 ** (semitono / 12);
+  g.gain.setValueAtTime(0.35, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 1.2);
+  o.connect(g).connect(audio.destination);
+  o.start(t); o.stop(t + 1.2);
+  tecla.classList.add('on');
+  setTimeout(() => tecla.classList.remove('on'), 180);
+}
+const blancas = [0,2,4,5,7,9,11];
+function armarPianos(){
+  document.querySelectorAll('.teclas').forEach(piano => {
+    piano.innerHTML = '';
+    const total = Math.ceil(piano.clientWidth / 30);
+    for (let i = 0; i < total; i++){
+      const nota = blancas[i % 7] + 12 * (Math.floor(i / 7) % 3);
+      crear(piano, 'blanca', nota);
+      if (![2,6].includes(i % 7)) crear(piano, 'negra', nota + 1).style.left = (i * 30 + 21) + 'px';
+    }
+  });
+}
+function crear(piano, clase, nota){
+  const b = document.createElement('button');
+  b.className = clase;
+  b.setAttribute('aria-label', 'Tecla de piano');
+  b.onpointerdown = () => tocar(nota, b);
+  b.onclick = e => { if (e.detail === 0) tocar(nota, b); }; // teclado
+  piano.appendChild(b);
+  return b;
+}
+armarPianos();
+window.addEventListener('resize', armarPianos);
+</script>
+<div id="lluvia" aria-hidden="true"></div>
+<script>
+const lluvia = document.getElementById('lluvia');
+for (let i = 0; i < 45; i++){
+  const n = document.createElement('span'), dura = 9 + Math.random() * 9;
+  n.textContent = ['♪','♩','♬'][i % 3];
+  n.style.cssText = `left:${Math.random()*100}%;font-size:${1.4 + Math.random()*1.6}rem;animation-duration:${dura}s;animation-delay:-${Math.random()*dura}s`;
+  lluvia.appendChild(n);
+}
+</script>
+<script>
+// Cada cuadro aparece suavemente al bajar
+if ('IntersectionObserver' in window){
+  const ojo = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('visto'); ojo.unobserve(e.target); }
+  }), {threshold: 0.08});
+  document.documentElement.classList.add('js');
+  document.querySelectorAll('.cuadro').forEach(c => ojo.observe(c));
+}
+</script>
+<div id="barra" aria-hidden="true"></div>
+<script>
+// Luna y estrellas entre los cuadros
+document.querySelectorAll('main > .cuadro:not(.mov)').forEach(c => {
+  const d = document.createElement('div');
+  d.className = 'cielo';
+  d.setAttribute('aria-hidden', 'true');
+  d.innerHTML = '<span>✦</span><span>☾</span><span>✦</span>';
+  c.after(d);
+});
+// Barra de avance de lectura
+window.addEventListener('scroll', () => {
+  const total = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById('barra').style.width = (total > 0 ? scrollY / total * 100 : 0) + '%';
+});
+</script>
+<audio id="piano1" src="piano1.m4a" preload="auto"></audio>
+<audio id="piano2" src="piano2.m4a" preload="auto"></audio>
+<button id="musica" class="btn btn-dark rounded-pill" hidden style="position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10000">Toca para escuchar</button>
+<script>
+// Suena piano1 y, al terminar, piano2
+const uno = document.getElementById('piano1'), dos = document.getElementById('piano2'), aviso = document.getElementById('musica');
+let sonando = false;
+function reproducir(){
+  if (sonando) return;
+  uno.play().then(() => { sonando = true; aviso.hidden = true; })
+            .catch(e => { if (e.name === 'NotAllowedError') aviso.hidden = false; });
+}
+uno.addEventListener('ended', () => dos.play());
+// Muchos navegadores solo permiten sonido después de un toque
+['click','touchend','keydown'].forEach(ev => document.addEventListener(ev, reproducir));
+reproducir();
+</script>
+</body>
+</html>
